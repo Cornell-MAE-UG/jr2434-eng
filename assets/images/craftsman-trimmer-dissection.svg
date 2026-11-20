@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Craftsman trimmer system diagram</title>
+  <desc id="desc">A labeled line illustration of a string trimmer showing the power unit, drive shaft, head, and cutting line.</desc>
+  <rect width="1200" height="720" fill="#f7f8fa"/>
+  <g fill="#fff8f6" stroke="#741f35" stroke-width="10" stroke-linejoin="round">
+    <path d="M105 335 h365 q36 0 36 36 v70 q0 36-36 36 H105 q-36 0-36-36 v-70 q0-36 36-36z"/>
+    <rect x="470" y="398" width="430" height="26" rx="13"/>
+    <circle cx="950" cy="411" r="82"/>
+  </g>
+  <g fill="#e7d3d6" stroke="#741f35" stroke-width="8">
+    <rect x="145" y="370" width="150" height="54" rx="14"/>
+    <rect x="865" y="395" width="170" height="32" rx="16"/>
+  </g>
+  <g stroke="#741f35" stroke-width="7" stroke-linecap="round">
+    <line x1="950" y1="411" x2="1130" y2="411"/>
+    <line x1="950" y1="411" x2="1010" y2="270"/>
+    <line x1="950" y1="411" x2="1110" y2="540"/>
+  </g>
+  <g fill="#741f35" font-family="Arial, sans-serif">
+    <text x="69" y="300" font-size="28" font-weight="700">1  POWER UNIT</text>
+    <text x="478" y="365" font-size="28" font-weight="700">2  DRIVE SHAFT</text>
+    <text x="858" y="310" font-size="28" font-weight="700">3  CUTTING HEAD</text>
+  </g>
+  <g fill="#333" font-family="Arial, sans-serif" font-size="22">
+    <text x="105" y="520">Engine or motor</text>
+    <text x="105" y="548">Fuels the assembly</text>
+    <text x="470" y="475">Rigid shaft transfers torque</text>
+    <text x="470" y="503">from the power unit to the head</text>
+    <text x="820" y="565">Rotating spool drives cutting line</text>
+  </g>
+  <g stroke="#598392" stroke-width="5" fill="none" stroke-dasharray="12 10">
+    <path d="M295 398 C350 398, 410 398, 470 398"/>
+    <path d="M900 411 C920 411, 935 411, 950 411"/>
+  </g>
+  <text x="72" y="660" fill="#333" font-family="Arial, sans-serif" font-size="21">Mechanical energy is transmitted, geared down or redirected, and converted into cutting work at the line tips.</text>
+</svg>
