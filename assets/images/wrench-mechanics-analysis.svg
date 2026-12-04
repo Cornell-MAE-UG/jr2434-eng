@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Wrench mechanics of materials analysis</title>
+  <desc id="desc">An idealized wrench with an applied perpendicular handle force, a fastener reaction, a highlighted handle section, and equations for torque and bending stress.</desc>
+  <rect width="1200" height="700" fill="#f7f8fa"/>
+  <g fill="none" stroke="#741f35" stroke-width="32" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M330 295 H875"/>
+    <path d="M330 295 C285 295 255 265 255 220 C255 175 290 145 330 145 H410"/>
+    <path d="M330 295 C285 295 255 325 255 370 C255 415 290 445 330 445 H410"/>
+  </g>
+  <g fill="none" stroke="#598392" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M875 295 V150"/>
+    <path d="M875 165 L855 195 M875 165 L895 195"/>
+    <path d="M330 295 V500"/>
+    <path d="M330 480 L310 450 M330 480 L350 450"/>
+    <path d="M465 255 V335"/>
+  </g>
+  <g fill="#333" font-family="Arial, sans-serif" font-size="23">
+    <text x="900" y="165">Applied force F</text>
+    <text x="60" y="510">Fastener reaction</text>
+    <text x="60" y="540">and support</text>
+    <text x="430" y="375">Section for stress</text>
+    <text x="430" y="405">evaluation</text>
+    <text x="610" y="265">Moment arm L</text>
+  </g>
+  <g stroke="#686d85" stroke-width="4" fill="none">
+    <path d="M330 220 V190 M875 220 V190 M340 200 H865"/>
+    <path d="M350 190 L370 180 M350 190 L370 200"/>
+    <path d="M855 190 L835 180 M855 190 L835 200"/>
+  </g>
+  <circle cx="330" cy="295" r="13" fill="#598392"/>
+  <g fill="#fff8f6" stroke="#741f35" stroke-width="4">
+    <rect x="690" y="425" width="450" height="185" rx="16"/>
+  </g>
+  <g fill="#741f35" font-family="Arial, sans-serif" font-weight="700">
+    <text x="725" y="470" font-size="25">Nominal analysis</text>
+  </g>
+  <g fill="#333" font-family="Arial, sans-serif" font-size="23">
+    <text x="725" y="520">T = F L sin(θ)</text>
+    <text x="725" y="560">σ = M c / I</text>
+    <text x="725" y="595">τ = T ρ / J</text>
+  </g>
+  <text x="60" y="635" fill="#686d85" font-family="Arial, sans-serif" font-size="19">Idealized static load path; actual stresses depend on geometry, material, and contact conditions.</text>
+</svg>

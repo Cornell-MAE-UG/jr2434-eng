@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="title desc">
+  <title id="title">Ambient-adaptive display system dynamics</title>
+  <desc id="desc">A block diagram connecting ambient illumination to a sensor estimate, control mapping, display response, and resulting screen white point.</desc>
+  <rect width="1200" height="640" fill="#f7f8fa"/>
+  <g fill="#fff8f6" stroke="#741f35" stroke-width="5" stroke-linejoin="round">
+    <rect x="55" y="185" width="220" height="150" rx="18"/>
+    <rect x="355" y="185" width="220" height="150" rx="18"/>
+    <rect x="655" y="185" width="220" height="150" rx="18"/>
+    <rect x="955" y="185" width="190" height="150" rx="18"/>
+  </g>
+  <g fill="#741f35" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="165" y="230" font-size="26">AMBIENT</text>
+    <text x="165" y="265" font-size="26">LIGHT</text>
+    <text x="465" y="230" font-size="26">SENSOR</text>
+    <text x="465" y="265" font-size="26">ESTIMATE</text>
+    <text x="765" y="230" font-size="26">CONTROL</text>
+    <text x="765" y="265" font-size="26">MAPPING</text>
+    <text x="1050" y="230" font-size="26">DISPLAY</text>
+    <text x="1050" y="265" font-size="26">RESPONSE</text>
+  </g>
+  <g fill="#333" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">
+    <text x="165" y="300">color and intensity</text>
+    <text x="465" y="300">filtering and lag</text>
+    <text x="765" y="300">target selection</text>
+    <text x="1050" y="300">white-point change</text>
+  </g>
+  <g stroke="#598392" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M285 260 H340"/>
+    <path d="M575 260 H640"/>
+    <path d="M875 260 H940"/>
+  </g>
+  <g fill="#598392">
+    <path d="M340 248 L355 260 L340 272 Z"/>
+    <path d="M640 248 L655 260 L640 272 Z"/>
+    <path d="M940 248 L955 260 L940 272 Z"/>
+  </g>
+  <g fill="#333" font-family="Arial, sans-serif">
+    <text x="60" y="405" font-size="24" font-weight="700">A simple dynamic model</text>
+    <text x="60" y="455" font-size="23">Sensor:  τₛ dxₛ/dt + xₛ = xₐ</text>
+    <text x="60" y="500" font-size="23">Controller:  r = f(xₛ, Lₐ)</text>
+    <text x="60" y="545" font-size="23">Display:  τ_d dx_d/dt + x_d = K_d r</text>
+  </g>
+  <text x="60" y="600" fill="#686d85" font-family="Arial, sans-serif" font-size="19">Conceptual signal path; parameters and control mapping require device-specific measurements.</text>
+</svg>
