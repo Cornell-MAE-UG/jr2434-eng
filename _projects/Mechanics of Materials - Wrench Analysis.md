@@ -1,12 +1,45 @@
 ---
 layout: project
 title: "Mechanics of Materials: Wrench Analysis"
-description: A first-principles stress analysis of a wrench under an applied handle load.
+description: First-principles analytical design, CAD modeling, and ANSYS FEA validation of a 600 in-lbf beam-style torque wrench.
 image: /assets/images/wrench-mechanics-analysis.svg
 imagealt: Free-body diagram of a wrench with an applied handle force and a highlighted section
 ---
 
-## Conclusion/Analysis
+## Project Overview
+
+This project focuses on the mechanical redesign and finite element validation of a beam-style torque wrench rated for $T = 600\text{ in-lbf}$ (MAE 3270: Mechanics of Engineering Materials). Unlike click-type wrenches, a beam-style torque wrench relies on controlled elastic bending of its main shaft to visually indicate applied torque against a reference scale. The objective was to evaluate a failing M42 tool steel baseline design using Euler–Bernoulli beam theory and ANSYS Mechanical, then iterate on both material selection and 3D geometry to satisfy all deflection, static yield, fracture mechanics, and fatigue constraints simultaneously.
+
+### Design Requirements
+
+At the rated torque of $T = 600\text{ in-lbf}$ (assuming a worst-case surface flaw depth of $a = 0.04\text{ in}$):
+
+| Constraint | Requirement | Governing Equation |
+| :--- | :--- | :--- |
+| **Load-Point Deflection ($\delta$)** | $\ge 1.0\text{ in}$ | $\delta = \dfrac{F L^3}{3 E I}$ |
+| **Static Yield Safety Factor ($X_o$)** | $\ge 2.0$ | $X_o = \dfrac{\sigma_y}{\sigma_{\max}}$ |
+| **Fracture Safety Factor ($X_K$)** | $\ge 2.0$ | $X_K = \dfrac{K_{IC}}{1.12\,\sigma_{\max}\sqrt{\pi a}}$ |
+| **Fatigue Safety Factor ($X_S$)** | $\ge 1.5$ | $X_S = \dfrac{S_f}{\sigma_{\max}}$ |
+
+---
+
+## Baseline Design Analysis (M42 Tool Steel)
+
+The baseline wrench is modeled as a uniform rectangular cantilever beam of length $L = 16.0\text{ in}$, in-plane width $h = 0.45\text{ in}$, and out-of-plane thickness $b = 0.50\text{ in}$, coupled to a $3/8\text{ in}$ square drive ($0.50\text{ in}$ tall, with the upper $0.40\text{ in}$ clamped). It is fabricated from **M42 Tool Steel** ($E = 32\text{ Msi}$, $\nu = 0.29$).
+
+### Analytical Calculations
+
+For a rated torque $T = 600\text{ in-lbf}$ applied at $L = 16.0\text{ in}$, the required hand force is:
+
+$$F = \frac{T}{L} = \frac{600\text{ in-lbf}}{16.0\text{ in}} = 37.5\text{ lbf}$$
+
+With the area moment of inertia $I = \frac{1}{12} b h^3 = \frac{1}{12}(0.50)(0.45)^3 = 3.797 \times 10^{-3}\text{ in}^4$:
+
+- **Tip Deflection:** $\delta = \dfrac{F L^3}{3 E I} = \mathbf{0.421\text{ in}}$ ($10.69\text{ mm}$) — **FAIL** ($< 1.0\text{ in}$)
+- **Maximum Normal Stress:** $\sigma_{\max} = \dfrac{M c}{I} = \dfrac{6 T}{b h^2} = \mathbf{35.56\text{ ksi}}$ ($245.2\text{ MPa}$)
+- **Safety Factors:** $X_o = 10.4$ (PASS), $X_K = \mathbf{1.06}$ (**FAIL**), $X_S = 4.22$ (PASS)
+
+### Baseline FEM Verification & Analysis
 
 **1. How do the FEM and hand-calculated maximum normal stresses compare? If they differ significantly, why?**
 
@@ -14,7 +47,57 @@ The FEM maximum normal stress ($59.04\text{ ksi}$ / $407.07\text{ MPa}$) is roug
 
 **2. How do the FEM and hand-calculated displacements compare? If they differ, why?**
 
-The FEM displacement ($0.508\text{ in}$ / $12.9\text{ mm}$) is about **20.5% larger** than the analytical tip deflection ($0.421\text{ in}$ / $10.69\text{ mm}$). Euler–Bernoulli beam theory treats the root at $x = 0$ as infinitely rigid and accounts only for pure bending deformation. In the 3D FEM model, the $3/8\text{ in}$ square drive stub and the lower $0.1\text{ in}$ unclamped neck twist and bend elastically under the $600\text{ in-lbf}$ torque, adding rotational root compliance that amplifies tip deflection—alongside transverse shear deformation and any additional overhang if measured past the $L = 16\text{ in}$ load line.
+The M42 Steel FEM displacement ($0.460\text{ in}$ / $11.69\text{ mm}$) is about **9.3% larger** than the analytical tip deflection ($0.421\text{ in}$ / $10.69\text{ mm}$). Euler–Bernoulli beam theory treats the root at $x = 0$ as infinitely rigid and accounts only for pure bending deformation. In the 3D FEM model, the $3/8\text{ in}$ square drive stub and the lower $0.10\text{ in}$ unclamped neck twist and bend elastically under the $600\text{ in-lbf}$ torque, adding rotational root compliance that amplifies tip deflection alongside transverse shear deformation.
+
+---
+
+## Improved Design: Material & Geometry
+
+To achieve $\delta \ge 1.0\text{ in}$ while raising $X_K$ above $2.0$ and maintaining $X_S \ge 1.5$, the wrench was redesigned in **Autodesk Fusion** using **17-4PH Stainless Steel (H1025)**.
+
+### Material Properties: 17-4PH Stainless Steel (H1025)
+
+| Property | Value |
+| :--- | :--- |
+| **Young's Modulus ($E$)** | $30.0\text{ Msi}$ ($206.84\text{ GPa}$) |
+| **Poisson's Ratio ($\nu$)** | $0.275$ |
+| **Yield Strength ($\sigma_y$)** | $145\text{ ksi}$ ($1{,}000\text{ MPa}$) |
+| **Fracture Toughness ($K_{IC}$)** | $106\text{ ksi}\sqrt{\text{in}}$ |
+| **Fatigue Endurance Limit ($S_f$)** | $75\text{ ksi}$ ($517\text{ MPa}$) |
+| **Density ($\rho$)** | $0.282\text{ lb/in}^3$ ($7{,}806\text{ kg/m}^3$) |
+
+### Geometric Parameters
+
+- **Drive Head:** $\varnothing 0.75\text{ in}$ rounded head with a $3/8\text{ in}$ ($0.375 \times 0.375\text{ in}$) square drive, rounded vertical corners, and a $R = 0.06\text{–}0.08\text{ in}$ base fillet to eliminate sharp-corner singularities.
+- **Flex Beam:** Slender rectangular section with width $h = 0.32\text{ in}$, thickness $b = 0.82\text{ in}$, and length $22.00\text{ in}$, blended into the head with generous shoulder fillets.
+- **Cylindrical Handle Grip:** $4.00\text{ in}$ long, $\varnothing 1.00\text{ in}$ ($R = 0.50\text{ in}$) ergonomic grip attached to the end of the flex beam ($26.00\text{ in}$ total length), placing the load midpoint at $L = 24.00\text{ in}$ with a required hand force of $F = 600 / 24.00 = 25.00\text{ lbf}$ ($111.21\text{ N}$).
+
+---
+
+## ANSYS FEA Validation
+
+The finalized CAD model was imported into ANSYS Mechanical as a `.step` file with custom `17-4PH H1025` material properties. A **Fixed Support** was applied strictly to the eight vertical faces (four flat sides and four rounded corners) of the square drive above the base fillet, leaving the fillet transition free to deform. The $111.21\text{ N}$ lateral load was applied as an X-component force distributed uniformly across the cylindrical grip face.
+
+<!-- Uncomment and update filenames once you save your ANSYS screenshots to assets/images/
+<figure style="text-align:center; margin-top:1rem;">
+  <img src="{{ '/assets/images/wrench-17-4ph-deformation.jpg' | relative_url }}" alt="ANSYS Directional Deformation plot of the 17-4PH torque wrench" style="max-width:100%;height:auto;" />
+  <figcaption>Figure 1 - Directional deformation (X-axis) of the 17-4PH H1025 torque wrench showing 45.36 mm (1.79 in) maximum deflection.</figcaption>
+  <img src="{{ '/assets/images/wrench-17-4ph-stress.jpg' | relative_url }}" alt="ANSYS Normal Stress plot of the 17-4PH torque wrench" style="max-width:100%;height:auto;margin-top:1rem;" />
+  <figcaption>Figure 2 - Normal bending stress (Y-axis) showing symmetric peak stresses (+281.36 MPa / -278.09 MPa) at the flex beam root after eliminating the drive-base singularity.</figcaption>
+</figure>
+-->
+
+### Final Safety Factor Verification
+
+Converting the ANSYS peak normal stress ($\sigma_{\max} = 281.36\text{ MPa}$) and deflection ($\delta = 45.355\text{ mm}$) to imperial units gives $\sigma_{\max} = 40.81\text{ ksi}$ and $\delta = 1.79\text{ in}$:
+
+$$X_o = \frac{145\text{ ksi}}{40.81\text{ ksi}} = \mathbf{3.55} \quad (\ge 2.0\text{ PASS})$$
+
+$$K_I = 1.12(40.81\text{ ksi})\sqrt{\pi(0.04\text{ in})} = 16.20\text{ ksi}\sqrt{\text{in}} \implies X_K = \frac{106}{16.20} = \mathbf{6.54} \quad (\ge 2.0\text{ PASS})$$
+
+$$X_S = \frac{75\text{ ksi}}{40.81\text{ ksi}} = \mathbf{1.84} \quad (\ge 1.5\text{ PASS})$$
+
+---
 
 ## Engineering Reflection: Final Design Evaluation
 
@@ -23,12 +106,12 @@ The FEM displacement ($0.508\text{ in}$ / $12.9\text{ mm}$) is about **20.5% lar
 The baseline M42 tool steel wrench failed two critical design requirements: it was too stiff to meet the minimum $1.0\text{ in}$ load-point deflection ($\delta = 0.421\text{ in}$ analytical; $0.460\text{ in}$ FEA) and too brittle to meet the fracture safety factor ($X_K = 1.06 < 2.0$). Transitioning to **17-4PH Stainless Steel (H1025)** with a longer, slender flex beam ($h = 0.32\text{ in}$, $b = 0.82\text{ in}$, load applied at $L = 24.00\text{ in}$) resolved both failure modes while maintaining comfortable margins across all four criteria:
 
 | Design Metric | Requirement | Baseline (M42 Steel) | Improved (17-4PH H1025 FEA) | Status |
-|---|---|---|---|---|
-| Deflection ($\delta$) | $\ge 1.0\text{ in}$ | $0.460\text{ in}$ (FAIL) | $1.79\text{ in}$ ($45.36\text{ mm}$) | **PASS** |
-| Max Normal Stress ($\sigma_{\max}$) | — | $59.0\text{ ksi}$ ($407\text{ MPa}$) | $40.81\text{ ksi}$ ($281.36\text{ MPa}$) | — |
-| Static Safety Factor ($X_o$) | $\ge 2.0$ | $10.4$ (hand) | $3.55$ | **PASS** |
-| Fracture Safety Factor ($X_K$) | $\ge 2.0$ | $1.06$ (FAIL) | $6.54$ | **PASS** |
-| Fatigue Safety Factor ($X_S$) | $\ge 1.5$ | $4.22$ (hand) | $1.84$ | **PASS** |
+| :--- | :--- | :--- | :--- | :--- |
+| **Deflection ($\delta$)** | $\ge 1.0\text{ in}$ | $0.460\text{ in}$ (FAIL) | $1.79\text{ in}$ ($45.36\text{ mm}$) | **PASS** |
+| **Max Normal Stress ($\sigma_{\max}$)** | — | $59.0\text{ ksi}$ ($407\text{ MPa}$) | $40.81\text{ ksi}$ ($281.36\text{ MPa}$) | — |
+| **Static Safety Factor ($X_o$)** | $\ge 2.0$ | $10.4$ (hand) | $3.55$ | **PASS** |
+| **Fracture Safety Factor ($X_K$)** | $\ge 2.0$ | $1.06$ (FAIL) | $6.54$ | **PASS** |
+| **Fatigue Safety Factor ($X_S$)** | $\ge 1.5$ | $4.22$ (hand) | $1.84$ | **PASS** |
 
 ### 2. Material and Geometric Tradeoffs
 
@@ -38,8 +121,8 @@ The baseline M42 tool steel wrench failed two critical design requirements: it w
 
 ### 3. FEA Verification and Modeling Insights
 
-- **Eliminating Stress Singularities:** Initial FEA iterations with sharp $90^\circ$ corners at the base of the $3/8\text{ in}$ square drive produced artificial stress singularities exceeding $1{,}450\text{ MPa}$ (and climbing to $2{,}337\text{ MPa}$ upon mesh refinement). Adding a smooth base fillet ($R = 0.06\text{--}0.08\text{ in}$), rounding the vertical drive corners, and restricting the Fixed Support strictly to the upper vertical drive faces eliminated the numerical singularity.
-- **Agreement with Beam Theory:** Once the drive singularity was resolved, peak tensile ($+281.36\text{ MPa}$) and compressive ($-278.09\text{ MPa}$) stresses became nearly symmetric and shifted to the root of the flex beam—directly matching Euler-Bernoulli beam theory predictions.
+- **Eliminating Stress Singularities:** Initial FEA iterations with sharp $90^\circ$ corners at the base of the $3/8\text{ in}$ square drive produced artificial stress singularities exceeding $1{,}450\text{ MPa}$ (and climbing to $2{,}337\text{ MPa}$ upon mesh refinement). Adding a smooth base fillet ($R = 0.06\text{–}0.08\text{ in}$), rounding the vertical drive corners, and restricting the Fixed Support strictly to the upper vertical drive faces eliminated the numerical singularity.
+- **Agreement with Beam Theory:** Once the drive singularity was resolved, peak tensile ($+281.36\text{ MPa}$) and compressive ($-278.09\text{ MPa}$) stresses became nearly symmetric and shifted to the root of the flex beam—directly matching Euler–Bernoulli beam theory predictions.
 - **Load Application:** Applying the $111.21\text{ N}$ lateral load as an X-component force distributed over the cylindrical grip face avoided artificial point-load stress concentrations while accurately representing a user's palm grip.
 
 ### 4. Limitations and Future Improvements
