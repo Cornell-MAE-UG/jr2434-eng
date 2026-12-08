@@ -6,6 +6,8 @@ image: /assets/images/true-tone-system-dynamics.svg
 imagealt: Block diagram of ambient light sensing, display control, and white-point response
 ---
 
+[PDF of Project]({{ '/assets/Copy%20of%20MAE%203260%20Final%20Group%20Work_True%20Tone.pdf' | relative_url }})
+
 ## Project Overview
 
 This project models and analyzes the dynamic response of smartphone auto-brightness and **True Tone** color-temperature adaptation (**MAE 3260: System Dynamics**, completed in collaboration with Teddy Rauchway). Smartphones use ambient light sensors to continuously adjust display luminance and white point as surrounding lighting changes; mapping raw sensor readings directly to the screen would cause distracting flicker when walking past streetlights or brief shadows. We formulate the smoothing filters as a two-channel linear state-space system and transfer function matrix in MATLAB, then evaluate open-loop symmetric vs. asymmetric time-domain filtering alongside frequency-domain attenuation and closed-loop PI disturbance rejection.
