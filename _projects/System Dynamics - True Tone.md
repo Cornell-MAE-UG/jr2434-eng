@@ -2,8 +2,8 @@
 layout: project
 title: "System Dynamics: True Tone"
 description: Two-channel LTI state-space modeling, open-loop asymmetric filtering, and closed-loop PI control of smartphone auto-brightness and True Tone display dynamics in MATLAB.
-image: /assets/images/true-tone-system-dynamics.svg
-imagealt: Block diagram of ambient light sensing, display control, and white-point response
+image: /assets/images/iPhone-display.jpeg
+imagealt: iPhone display with automatic brightness and True Tone
 ---
 
 [PDF of Project]({{ '/assets/Copy%20of%20MAE%203260%20Final%20Group%20Work_True%20Tone.pdf' | relative_url }})

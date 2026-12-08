@@ -2,8 +2,8 @@
 layout: project
 title: "Fluid Mechanical Dissection: STIHL FS 90R Trimmer"
 description: System-level fluid-mechanical dissection, dimensionless flow analysis, venturi carburetor modeling, and geometric scaling study of a 28.4 cm³ 4-MIX string trimmer engine.
-image: /assets/images/craftsman-trimmer-dissection.svg
-imagealt: Conceptual diagram of a string trimmer power unit, shaft, and cutting head
+image: /assets/images/Huntsman-trimmer.png
+imagealt: STIHL FS 90R string trimmer
 ---
 
 ## Project Overview
