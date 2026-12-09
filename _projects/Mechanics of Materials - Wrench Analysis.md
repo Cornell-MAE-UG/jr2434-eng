@@ -87,6 +87,11 @@ To achieve $\delta \ge 1.0\text{ in}$ while raising $X_K$ above $2.0$ and mainta
 - **Flex Beam:** Slender rectangular section with width $h = 0.32\text{ in}$, thickness $b = 0.82\text{ in}$, and length $22.00\text{ in}$, blended into the head with generous shoulder fillets.
 - **Cylindrical Handle Grip:** $4.00\text{ in}$ long, $\varnothing 1.00\text{ in}$ ($R = 0.50\text{ in}$) ergonomic grip attached to the end of the flex beam ($26.00\text{ in}$ total length), placing the load midpoint at $L = 24.00\text{ in}$ with a required hand force of $F = 600 / 24.00 = 25.00\text{ lbf}$ ($111.21\text{ N}$).
 
+<figure style="text-align:center; margin-top:1rem;">
+  <img src="{{ '/assets/images/Torque Wrench Image.png' | relative_url }}" alt="CAD model of the redesigned torque wrench" style="max-width:100%;height:auto;" />
+  <figcaption>Torque Wrench Image</figcaption>
+</figure>
+
 ---
 
 ## ANSYS FEA Validation
