@@ -133,6 +133,7 @@ The baseline M42 tool steel wrench failed two critical design requirements: it w
 | **Static Safety Factor ($X_o$)** | $\ge 2.0$ | $10.4$ (hand) | $3.55$ | **PASS** |
 | **Fracture Safety Factor ($X_K$)** | $\ge 2.0$ | $1.06$ (FAIL) | $6.54$ | **PASS** |
 | **Fatigue Safety Factor ($X_S$)** | $\ge 1.5$ | $4.22$ (hand) | $1.84$ | **PASS** |
+{: .comparison-table}
 
 ### 2. Material and Geometric Tradeoffs
 

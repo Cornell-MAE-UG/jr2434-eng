@@ -208,6 +208,30 @@ footer {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+.comparison-table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba($text-color, 0.25);
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparison-table th {
+  background-color: rgba($primary-color, 0.12);
+  border-bottom: 2px solid rgba($primary-color, 0.5);
+}
+
+.comparison-table tbody tr:nth-child(even) {
+  background-color: rgba($primary-color, 0.04);
+}
+
 
 .gallery-container {
   display: flex;
