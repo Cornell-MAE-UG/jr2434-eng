@@ -2,8 +2,8 @@
 layout: project
 title: "Mechanics of Materials: Wrench Analysis"
 description: First-principles analytical design, CAD modeling, and ANSYS FEA validation of a 600 in-lbf beam-style torque wrench.
-image: /assets/images/wrench-mechanics-analysis.svg
-imagealt: Free-body diagram of a wrench with an applied handle force and a highlighted section
+image: /assets/images/Torque Wrench Image.png
+imagealt: Beam-style torque wrench
 ---
 
 ## Project Overview
@@ -49,6 +49,21 @@ The FEM maximum normal stress ($59.04\text{ ksi}$ / $407.07\text{ MPa}$) is roug
 
 The M42 Steel FEM displacement ($0.460\text{ in}$ / $11.69\text{ mm}$) is about **9.3% larger** than the analytical tip deflection ($0.421\text{ in}$ / $10.69\text{ mm}$). Euler–Bernoulli beam theory treats the root at $x = 0$ as infinitely rigid and accounts only for pure bending deformation. In the 3D FEM model, the $3/8\text{ in}$ square drive stub and the lower $0.10\text{ in}$ unclamped neck twist and bend elastically under the $600\text{ in-lbf}$ torque, adding rotational root compliance that amplifies tip deflection alongside transverse shear deformation.
 
+<figure style="text-align:center; margin-top:1rem;">
+  <img src="{{ '/assets/images/baseline deformation.png' | relative_url }}" alt="Baseline M42 torque wrench directional deformation plot" style="max-width:100%;height:auto;" />
+  <figcaption>Baseline M42 wrench ANSYS directional deformation result.</figcaption>
+</figure>
+
+<figure style="text-align:center; margin-top:1.25rem;">
+  <img src="{{ '/assets/images/baseline stress 1.png' | relative_url }}" alt="Baseline M42 torque wrench normal stress plot" style="max-width:100%;height:auto;" />
+  <figcaption>Baseline M42 wrench normal stress result.</figcaption>
+</figure>
+
+<figure style="text-align:center; margin-top:1.25rem;">
+  <img src="{{ '/assets/images/baseline stress 2.png' | relative_url }}" alt="Baseline M42 torque wrench stress concentration at the square drive" style="max-width:100%;height:auto;" />
+  <figcaption>Baseline M42 wrench close-up showing the stress concentration at the drive-to-handle junction.</figcaption>
+</figure>
+
 ---
 
 ## Improved Design: Material & Geometry
@@ -78,14 +93,15 @@ To achieve $\delta \ge 1.0\text{ in}$ while raising $X_K$ above $2.0$ and mainta
 
 The finalized CAD model was imported into ANSYS Mechanical as a `.step` file with custom `17-4PH H1025` material properties. A **Fixed Support** was applied strictly to the eight vertical faces (four flat sides and four rounded corners) of the square drive above the base fillet, leaving the fillet transition free to deform. The $111.21\text{ N}$ lateral load was applied as an X-component force distributed uniformly across the cylindrical grip face.
 
-<!-- Uncomment and update filenames once you save your ANSYS screenshots to assets/images/
 <figure style="text-align:center; margin-top:1rem;">
-  <img src="{{ '/assets/images/wrench-17-4ph-deformation.jpg' | relative_url }}" alt="ANSYS Directional Deformation plot of the 17-4PH torque wrench" style="max-width:100%;height:auto;" />
-  <figcaption>Figure 1 - Directional deformation (X-axis) of the 17-4PH H1025 torque wrench showing 45.36 mm (1.79 in) maximum deflection.</figcaption>
-  <img src="{{ '/assets/images/wrench-17-4ph-stress.jpg' | relative_url }}" alt="ANSYS Normal Stress plot of the 17-4PH torque wrench" style="max-width:100%;height:auto;margin-top:1rem;" />
-  <figcaption>Figure 2 - Normal bending stress (Y-axis) showing symmetric peak stresses (+281.36 MPa / -278.09 MPa) at the flex beam root after eliminating the drive-base singularity.</figcaption>
+  <img src="{{ '/assets/images/updated deformation.png' | relative_url }}" alt="ANSYS directional deformation plot of the updated 17-4PH torque wrench" style="max-width:100%;height:auto;" />
+  <figcaption>Updated 17-4PH H1025 torque wrench ANSYS directional deformation result.</figcaption>
 </figure>
--->
+
+<figure style="text-align:center; margin-top:1.25rem;">
+  <img src="{{ '/assets/images/updated stress.png' | relative_url }}" alt="ANSYS normal stress plot of the updated 17-4PH torque wrench" style="max-width:100%;height:auto;" />
+  <figcaption>Updated 17-4PH H1025 torque wrench ANSYS normal stress result near the flex beam root.</figcaption>
+</figure>
 
 ### Final Safety Factor Verification
 
